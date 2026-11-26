@@ -4,7 +4,26 @@ import { handleInternalCall } from "./fusion/segments.ts";
 
 const instructions = {
   main: "You are the planner/reviewer. Use fusion__delegate for work on note.md. Define an explicit acceptance check. A structured executor report is a claim to review. Honor partial, blocked, and failed statuses. Give a concise final response.",
-  sidekick: "You are the executor. read_note and write_note operate on the one in-memory document note.md. Use them when needed. Return fusion__report with the actual changed_files and evidence. Paths outside this note are unavailable.",
+  sidekick: "You are the executor. read_note and write_note operate on the one in-memory document note.md. After a write, read the note back against the acceptance check. Use the write receipt and read-back for changed_files and evidence. Generic references to command output in retry messages refer to a full workspace; use these note tools here. Return fusion__report. Paths outside this note are unavailable.",
+};
+// Keep the shared wire schemas; describe only the tools this package actually runs.
+const delegateTool = {
+  ...DELEGATE_TOOL,
+  function: { ...DELEGATE_TOOL.function, description: "Delegate work on the request-local note.md document. Include a goal and an observable acceptance check. The executor can read and replace the note." },
+};
+const reportTool = {
+  ...REPORT_TOOL,
+  function: {
+    ...REPORT_TOOL.function,
+    description: "Return a structured report for planner review. Base an implementation claim on an observed note change and read-back.",
+    parameters: {
+      ...REPORT_TOOL.function.parameters,
+      properties: {
+        ...REPORT_TOOL.function.parameters.properties,
+        evidence: { type: "string", description: "Quote an observed write_note change receipt or read_note verification of note.md." },
+      },
+    },
+  },
 };
 const noteTools = [
   { type: "function", function: { name: "read_note", description: "Return the current text of note.md.",
@@ -31,11 +50,12 @@ export async function runFusion({ history, note = "draft\n", provider, maxTokens
   let currentNote = note;
   let answer = "";
   let finish = "length";
+  let termination = "hop_limit";
   for (let hop = 0; hop < maxHops; hop++) {
     signal?.throwIfAborted();
     const role = state.phase === "execute" ? "sidekick" : "main";
     const view = role === "main" ? state.mainView : state.sideView;
-    const tools = role === "main" ? [DELEGATE_TOOL] : [...noteTools, REPORT_TOOL];
+    const tools = role === "main" ? [delegateTool] : [...noteTools, reportTool];
     const messages = [{ role: "system", content: [system, instructions[role]].filter(Boolean).join("\n\n") }, ...view];
     const reply = await provider.respond({ role, messages, tools, maxTokens, signal });
     if (provider.mode !== "mock") {
@@ -46,6 +66,7 @@ export async function runFusion({ history, note = "draft\n", provider, maxTokens
       } else usageKnown = false;
     }
     if (reply.incomplete) {
+      termination = "provider_cutoff";
       answer = "The provider stopped before completing its response. The task needs review.";
       break;
     }
@@ -53,6 +74,7 @@ export async function runFusion({ history, note = "draft\n", provider, maxTokens
       if (role === "main") {
         answer = reply.text;
         finish = "stop";
+        termination = "planner_answer";
         break;
       }
       view.push({ role: "assistant", content: reply.text }, { role: "user", content: "Submit a structured fusion__report." });
@@ -87,11 +109,13 @@ export async function runFusion({ history, note = "draft\n", provider, maxTokens
       ...(call.name === "fusion__report" ? { outcome: rejected ? "retry" : report.status } : {}) });
     if (event?.type === "finish") {
       answer = "The planner could not produce a valid delegation.";
+      finish = "stop";
+      termination = "invalid_delegation";
       break;
     }
   }
   if (!answer) answer = "Orchestration stopped at its hop limit. The task needs review.";
-  return { answer, finish, mode: provider.mode, usage: usageKnown ? usage : null,
+  return { answer, finish, termination, mode: provider.mode, usage: usageKnown ? usage : null,
     reports: state.reports.filter(Boolean), events,
     // Independent runtime observation. Merely supplying changed_files/evidence cannot change this.
     workspace: { changedFiles: currentNote === note ? [] : ["note.md"], note: currentNote } };

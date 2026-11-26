@@ -177,3 +177,36 @@ test("loose and strict reporting controls are independent of executor context", 
     assert.ok(!result.events.some((e) => e.outcome === "retry"));
   }
 });
+
+test("invalid planner delegation has a distinct terminal outcome", async () => {
+  const result = await runFusion({ history, provider: {
+    mode: "mock", respond: () => call("invalid", "fusion__delegate", {}),
+  } });
+  assert.equal(result.termination, "invalid_delegation");
+  assert.equal(result.finish, "stop");
+  assert.deepEqual(result.reports, []);
+});
+
+test("local server checks the host, media type and browser origin before running a model", async (t) => {
+  const { request } = await import("node:http");
+  let calls = 0;
+  const server = buildServer({ mode: "mock", respond() { calls++; return { text: "ok" }; } });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const port = server.address().port;
+  const submit = (extra) => new Promise((resolve, reject) => {
+    const req = request({ host: "127.0.0.1", port, path: "/v1/chat/completions", method: "POST",
+      headers: { "content-type": "application/json", ...extra } }, (res) => {
+      res.resume();
+      res.on("end", () => resolve(res.statusCode));
+    });
+    req.on("error", reject);
+    req.end(JSON.stringify({ model: "fusion", messages: history }));
+  });
+  assert.equal(await submit({ host: "browser.example" }), 403);
+  assert.equal(await submit({ origin: "https://browser.example" }), 403);
+  assert.equal(await submit({ "content-type": "text/plain" }), 415);
+  assert.equal(calls, 0);
+  assert.equal(await submit({ origin: "http://127.0.0.1:" + port, "content-type": "application/json; charset=utf-8" }), 200);
+  assert.equal(calls, 1);
+});

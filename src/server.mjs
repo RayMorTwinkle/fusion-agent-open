@@ -26,6 +26,15 @@ export function buildServer(provider = loadProviders()) {
     const error = (status, type, message) => send(response, status, { ...(anth ? { type: "error" } : {}), error: { type, message } });
     if (!anth && request.url !== "/v1/chat/completions") return error(404, "not_found_error", "Unknown route");
     if (request.method !== "POST") return error(405, "invalid_request_error", "Use POST");
+    const host = request.headers.host ?? "";
+    if (!/^(localhost|127\.0\.0\.1|\[::1\])(:[0-9]{1,5})?$/i.test(host)) {
+      return error(403, "permission_error", "Use the loopback listener address");
+    }
+    if (request.headers.origin !== undefined && request.headers.origin !== "http://" + host) {
+      return error(403, "permission_error", "Origin must match the loopback listener");
+    }
+    const mediaType = request.headers["content-type"]?.split(";")[0].trim().toLowerCase();
+    if (mediaType !== "application/json") return error(415, "invalid_request_error", "Use application/json");
     let body;
     try {
       const chunks = [];

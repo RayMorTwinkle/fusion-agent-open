@@ -18,7 +18,7 @@ The demo prints the rejected first report, a real edit to the request's in-memor
 
 ## Client endpoints
 
-The HTTP listener binds to loopback. In another terminal use either request.
+The HTTP listener binds to loopback and accepts JSON POST requests addressed to a loopback host. Browser requests must omit Origin or use the listener’s own HTTP origin. In another terminal use either request.
 
 ```sh
 curl -s http://127.0.0.1:8787/v1/chat/completions -H 'content-type: application/json' \
@@ -29,7 +29,7 @@ curl -s http://127.0.0.1:8787/v1/messages -H 'content-type: application/json' \
 
 Both surfaces support non-streaming text messages, including text-block arrays. OpenAI Chat Completions accepts system messages, `max_tokens` or `max_completion_tokens`. Anthropic Messages accepts top-level `system` and requires `max_tokens`. The token cap applies to each underlying model call. Model aliases are `fusion` and `fusion-open`. Set `fusion_note` to supply the starting text of `note.md`. Streaming, multimodal input, client-provided tools and unrecognized top-level options return HTTP 400. The planner can finish directly when no delegation is needed.
 
-The `fusion` response extension records the operating mode, segment outcomes, role/action trace and final note. Set `reportContract` in the configuration to `strict` (default) or `loose` for a local ablation independent of `sidekickContext`. In loose mode the fixture accepts the unsupported first report and the observed note stays unchanged. The gateway totals available normalized token usage across both roles and marks absent metering as unknown. A hop-limit stop may have an unfinished segment. Independent official grading and vendor invoices have separate meanings.
+The `fusion` response extension records the operating mode, segment outcomes, role/action trace and final note. Set `reportContract` in the configuration to `strict` (default) or `loose` for a local ablation independent of `sidekickContext`. In loose mode the server’s fixture accepts the unsupported first report and the observed note stays unchanged. The gateway totals available normalized token usage across both roles and marks absent metering as unknown. Inspect `fusion.termination` for a planner answer, invalid delegation, provider cutoff or hop limit. A hop-limit stop may have an unfinished segment. Independent official grading and vendor invoices have separate meanings.
 
 ## Connect providers
 

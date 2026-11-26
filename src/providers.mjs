@@ -60,11 +60,13 @@ export function mockRespond({ role, messages }) {
     status: "done", summary: "Ready", confidence: 1,
   }, "fixture-unsupported-done");
   if (!calls.includes("write_note")) return fixtureCall("write_note", { content: "ready\n" }, "fixture-write");
+  if (!calls.includes("read_note")) return fixtureCall("read_note", {}, "fixture-read-back");
   const receipt = messages.findLast((m) => m.tool_call_id === "fixture-write");
-  const changed = JSON.parse(receipt.content).changed;
+  const verification = messages.findLast((m) => m.tool_call_id === "fixture-read-back");
+  const changed = JSON.parse(receipt.content).changed && JSON.parse(verification.content).content === "ready\n";
   return fixtureCall("fusion__report", changed ? {
     status: "done", summary: "Updated the in-memory note.", confidence: 1,
-    changed_files: ["note.md"], evidence: "write_note: note.md changed",
+    changed_files: ["note.md"], evidence: "write_note returned changed=true; read_note returned ready followed by a newline.",
   } : { status: "partial", summary: "The note already contained ready.", confidence: 1 }, "fixture-report");
 }
 

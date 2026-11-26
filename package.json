@@ -1,0 +1,15 @@
+{
+  "name": "fusion-agent-open",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.19.0" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "demo": "node examples/demo.mjs",
+    "test": "node --test test/*.test.mjs && python3 -B -m unittest discover -s eval/swebench -p 'test_*.py'",
+    "audit:demo": "python3 -B examples/audit_demo.py"
+  },
+  "dependencies": { "zod": "4.1.13" }
+}

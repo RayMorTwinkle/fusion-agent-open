@@ -1,0 +1,16 @@
+{
+  "mode": "live",
+  "main": {
+    "protocol": "anthropic",
+    "baseUrl": "https://api.anthropic.com/v1",
+    "modelEnv": "FUSION_MAIN_MODEL",
+    "apiKeyEnv": "ANTHROPIC_API_KEY"
+  },
+  "sidekick": {
+    "protocol": "openai",
+    "baseUrl": "https://api.openai.com/v1",
+    "modelEnv": "FUSION_SIDE_MODEL",
+    "apiKeyEnv": "OPENAI_API_KEY"
+  },
+  "sidekickContext": "continuous"
+}

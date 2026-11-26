@@ -1,0 +1,19 @@
+
+> fusion-agent@0.1.0 test
+> vitest run --maxWorkers=2 --minWorkers=2 --reporter=dot
+
+
+ RUN  v3.2.4 /workspace/fusion-agent
+
+·······················································································································································································Switched to branch 'main'
+····························································································································stderr | test/provider-audit.test.ts > retains full unknown reservation for invalid, not SDK default zero
+Could not parse message into JSON:
+From chunk:
+
+··························································································································································································································································
+
+ Test Files  62 passed (62)
+      Tests  557 passed (557)
+   Start at  09:31:57
+   Duration  37.47s (transform 1.63s, setup 0ms, collect 8.63s, tests 56.82s, environment 7ms, prepare 3.01s)
+

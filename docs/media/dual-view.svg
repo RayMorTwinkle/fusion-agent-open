@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" role="img" aria-labelledby="title desc">
+<title id="title">Dual-view orchestration</title>
+<desc id="desc">The planner sends a task specification. The executor retains tools and their output. A structured report crosses back to review. Patch and grade are evaluated separately.</desc>
+<defs>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#33534e"/></pattern>
+  <marker id="tip" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#a9f2be" stroke-width="1.2"/></marker>
+</defs>
+<rect width="880" height="380" rx="18" fill="#102920"/>
+<rect width="880" height="380" rx="18" fill="url(#grid)" opacity=".7"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="15" fill="#b8d9c8">
+<text x="36" y="43" letter-spacing="2">DUAL-VIEW ORCHESTRATION</text>
+<text x="844" y="43" text-anchor="end">DISCUSS / EXECUTE / REVIEW</text>
+</g>
+<g stroke="#588170" stroke-width="1.3" fill="#183c30">
+<rect x="36" y="81" width="280" height="184" rx="9"/>
+<rect x="564" y="81" width="280" height="184" rx="9"/>
+</g>
+<g fill="#f1f7ee" font-family="Georgia,serif" font-size="37">
+<text x="60" y="136">Planner</text><text x="588" y="136">Executor</text>
+</g>
+<g font-family="ui-monospace,Menlo,monospace" font-size="17" fill="#c0dccb">
+<text x="60" y="181">Plan + acceptance</text><text x="60" y="217">Review the report</text>
+<text x="588" y="181">Tools + raw output</text><text x="588" y="217">Execution history</text>
+</g>
+<g stroke="#a9f2be" stroke-width="2" marker-end="url(#tip)" fill="none"><path d="M317 147 H551"/><path d="M563 215 H329"/></g>
+<g font-family="ui-monospace,Menlo,monospace" font-size="17" text-anchor="middle" fill="#c2f7bf"><text x="440" y="133">task spec</text><text x="440" y="201">report</text></g>
+<path d="M36 294 H844" stroke="#56836c" stroke-dasharray="3 6"/>
+<text x="40" y="338" font-family="ui-monospace,Menlo,monospace" font-size="18" fill="#d1f0d6">Grader  /  Attempt ID  +  submitted patch  +  independent verdict</text>
+</svg>

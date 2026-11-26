@@ -1,0 +1,28 @@
+
+> fusion-agent-open@0.1.0 test
+> node --test test/*.test.mjs && python3 -B -m unittest discover -s eval/swebench -p 'test_*.py'
+
+✔ the offline provider retries a no-evidence completion and edits only its request's note (4.156583ms)
+✔ each segment can recover after its own rejected reports; reported paths do not create a diff (0.593917ms)
+✔ third rejected report becomes partial and continuous context remains a valid tool exchange (0.359792ms)
+✔ a provider that stalls ends at the hop cap (0.154416ms)
+✔ OpenAI and Anthropic upstreams receive role-specific tools and return usage (3.064209ms)
+✔ both HTTP entry points validate requests and use the real execution loop (37.025792ms)
+✔ a partial provider reply cannot close the task as done (0.424458ms)
+✔ live adapters exchange a full delegation and report over loopback using both protocols (13.220709ms)
+✔ loose and strict reporting controls are independent of executor context (0.406458ms)
+✔ invalid planner delegation has a distinct terminal outcome (0.345958ms)
+✔ local server checks the host, media type and browser origin before running a model (5.585166ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 260.919875
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 1.173s
+
+OK

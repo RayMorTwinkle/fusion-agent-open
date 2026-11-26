@@ -1,0 +1,127 @@
+{
+  "ref": "refactor/1126",
+  "commit": "ffcabb26b888d17486b648fe41e1144446e992be",
+  "node": "v24.15.0",
+  "python": "3.9.6",
+  "hash_seed": 0,
+  "os": "darwin",
+  "machine": "arm64",
+  "runner_sha256": {
+    "measure-refactor.py": "aa4b161541283509dd407b560ac735739617f8519d4c996940125acc34f37ab6",
+    "segment-cases.mjs": "046d164c4f29525f8a4d4b9ef610b33c2e5ac1f6d6cd80912b92a6685fd7b5d1"
+  },
+  "segment_cases": [
+    {
+      "id": "blank_changed_paths",
+      "expected": "retry",
+      "actual": "retry",
+      "passed": true
+    },
+    {
+      "id": "valid_implementation",
+      "expected": "done",
+      "actual": "done",
+      "passed": true
+    },
+    {
+      "id": "blank_evidence",
+      "expected": "retry",
+      "actual": "retry",
+      "passed": true
+    },
+    {
+      "id": "honest_blocker",
+      "expected": "blocked",
+      "actual": "blocked",
+      "passed": true
+    },
+    {
+      "id": "read_only_completion",
+      "expected": "done",
+      "actual": "done",
+      "passed": true
+    },
+    {
+      "id": "loose_contract",
+      "expected": "done",
+      "actual": "done",
+      "passed": true
+    },
+    {
+      "id": "repair_in_time",
+      "expected": "done",
+      "actual": "done",
+      "passed": true
+    },
+    {
+      "id": "new_segment_retry_budget",
+      "expected": "retry",
+      "actual": "retry",
+      "passed": true
+    },
+    {
+      "id": "bounded_third_rejection",
+      "expected": "partial",
+      "actual": "partial",
+      "passed": true
+    },
+    {
+      "id": "unpaired_side_calls_after_cutoff",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    }
+  ],
+  "grader_cases": [
+    {
+      "id": "matching_log",
+      "expected": "resolved",
+      "passed": true,
+      "actual": "resolved",
+      "denominator": 2
+    },
+    {
+      "id": "wrong_run_log",
+      "expected": "rejected",
+      "passed": true,
+      "actual": "rejected",
+      "reason": "Instance report path identity mismatch: case-a"
+    },
+    {
+      "id": "wrong_instance_log",
+      "expected": "rejected",
+      "passed": true,
+      "actual": "rejected",
+      "reason": "Instance report path identity mismatch: case-a"
+    },
+    {
+      "id": "matching_failure",
+      "expected": "unresolved",
+      "passed": true,
+      "actual": "unresolved",
+      "denominator": 2
+    },
+    {
+      "id": "absent_log",
+      "expected": "missing",
+      "passed": true,
+      "actual": "missing",
+      "denominator": 2
+    }
+  ],
+  "cases_passed": 15,
+  "cases_total": 15,
+  "freeze_memory": {
+    "rows": 256,
+    "patch_bytes_per_row": 65536,
+    "jsonl_bytes": 16790784,
+    "predictions_sha256": "0b894f04516f596a28bf8aacac076814b27bcb1edda97e8f62e723e1c610eb7e",
+    "cohort_sha256": "95ed3e51e8fd04b220ddd4864fb8ab84c9dfccb719ec62a680de2b1c2f1c5547",
+    "peak_python_allocation_bytes": [
+      440894,
+      441742,
+      440778
+    ],
+    "median_bytes": 440894
+  }
+}

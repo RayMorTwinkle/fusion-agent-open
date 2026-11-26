@@ -1,0 +1,38 @@
+
+> fusion-agent@0.1.0 test
+> vitest run --maxWorkers=2 --minWorkers=2 --reporter=dot
+
+
+ RUN  v3.2.4 /workspace/fusion-agent
+
+········································x·············································································································Switched to branch 'main'
+·····························································································································································stderr | test/provider-audit.test.ts > retains full unknown reservation for invalid, not SDK default zero
+Could not parse message into JSON:
+From chunk:
+
+·······················································································································································································································································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/pi-harness-bridge.test.ts > paired kernel/native pi checkpoints > persists report-only cutoff and treats writes after capture as unknown on restart
+AssertionError: expected 'error' to be 'max_steps' // Object.is equality
+
+Expected: [32m"max_steps"[39m
+Received: [31m"error"[39m
+
+ ❯ test/pi-harness-bridge.test.ts:377:58
+
+    375|     expect(source.execute).toHaveBeenCalledTimes(50);
+    376|     const terminal = captureCheckpoint(source.session, source.bridge);
+    377|     expect(terminal.kernel.receipt?.metadata.stopReason).toBe("max_ste…
+       |                                                          ^
+    378|     expect(terminal.pi.messages.at(-1)).toMatchObject({ role: "toolRes…
+    379|     const fresh = setup([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 60 passed (61)
+      Tests  1 failed | 553 passed (554)
+   Start at  09:28:40
+   Duration  40.11s (transform 1.83s, setup 0ms, collect 10.80s, tests 55.21s, environment 9ms, prepare 4.48s)
+

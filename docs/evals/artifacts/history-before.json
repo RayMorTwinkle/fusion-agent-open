@@ -1,0 +1,198 @@
+{
+  "cost_ratio": 0.6052285123189769,
+  "early_fusion": {
+    "attempted": 30,
+    "empty_patch": 15,
+    "patch_presence": {
+      "astropy__astropy-13398": true,
+      "astropy__astropy-14182": false,
+      "astropy__astropy-14995": false,
+      "django__django-12125": true,
+      "django__django-14411": false,
+      "django__django-16877": false,
+      "matplotlib__matplotlib-23299": false,
+      "matplotlib__matplotlib-23562": true,
+      "matplotlib__matplotlib-24026": true,
+      "matplotlib__matplotlib-25960": false,
+      "mwaskom__seaborn-3187": false,
+      "mwaskom__seaborn-3407": true,
+      "pallets__flask-5014": false,
+      "pallets__flask-5063": false,
+      "psf__requests-1921": false,
+      "psf__requests-2317": true,
+      "pydata__xarray-4248": true,
+      "pydata__xarray-6744": true,
+      "pylint-dev__pylint-7228": false,
+      "pylint-dev__pylint-8898": false,
+      "pytest-dev__pytest-5221": true,
+      "pytest-dev__pytest-7571": true,
+      "scikit-learn__scikit-learn-13779": true,
+      "scikit-learn__scikit-learn-25931": true,
+      "scikit-learn__scikit-learn-9288": true,
+      "sphinx-doc__sphinx-10435": false,
+      "sphinx-doc__sphinx-8273": false,
+      "sphinx-doc__sphinx-8627": true,
+      "sympy__sympy-18057": false,
+      "sympy__sympy-22914": true
+    }
+  },
+  "input_sha256": {
+    "docs/report/final.md": "5fc55857b3cef3b6a489213fbf79a7d9437ec2a9de7211235d843bc0299caa86",
+    "docs/results/m6-bakeoff-swe/report.md": "72fe06a8bad2be89d30bde149d0f1c8d56fc2cb65db05d023e812b7aa18e5b49",
+    "docs/results/m6-swebench/report.md": "1729fc3a23d55ccbe68c92f8c29c64ed473a2bb2dfa04180df62d46af8e752b4",
+    "eval/swebench/audit-resume-evidence.py": "a526192c4aa3838ce0d984afa878c2627f1b4747b322d643f60f60166e5cf504",
+    "swebench-input/fusion-m6/predictions.jsonl": "63d9641ca159f36fbc2b4425c5161f1d32e42127fc13bf2c8675b3c2ef20923e",
+    "swebench-input/m6-bakeoff-fusion-cont/predictions.jsonl": "d6d940587a53d288f9eff983f05c46f45604910d6d01ad56875ca218fe8ecd18",
+    "swebench-input/m6-bakeoff-fusion-full/predictions.jsonl": "495d1bc04c9a9b9e4fe537a31fa648636a4472c880e6c0b3b56b19c4e77d80a7",
+    "swebench-input/m6-bakeoff-fusion-strict/predictions.jsonl": "c6d3c39495c96c64d6b83da58ace476f9a3544a8ddc27a5e7fedee0ff1b7b40d",
+    "swebench-input/m6-bakeoff-fusion/predictions.jsonl": "ecee20562a0cbf02bbf25bc6cf395470668b3ab1f3d1174f2100951497c4cd08",
+    "swebench-input/solo-main-m6/predictions.jsonl": "a5c166e63e030f8386a48d5113c433824fbe41e220995a547642acac5f9cfa7c",
+    "swebench-results/m6-bakeoff-fusion-cont/verdicts.json": "82d1122d3c7a702098f45abe22146d2ef612dccd094250acb16ca65148a59665",
+    "swebench-results/m6-bakeoff-fusion-full/verdicts.json": "360689bf4a546b90621b4a6112f5ff9afe7953425ac4becdab0195437fb51395",
+    "swebench-results/m6-bakeoff-fusion-strict/verdicts.json": "7ebb95e33c4ef8d228165379bd2956409e688b2bd66c88a11c142de700d60333",
+    "swebench-results/m6-bakeoff-fusion/verdicts.json": "310d02f488eda2d4aa66dcdaed26710cf277e44520ebec295ea2520b44a43677",
+    "swebench-results/solo-main-m6/verdicts.json": "445c3b8cfe8d0b4fc3a5ada0d5dc7262900a8565c3c6b329e6f49c56ff5daff0"
+  },
+  "limitations": [
+    "Costs are rounded nominal Markdown values, not independently reconciled API invoices or raw call ledgers.",
+    "Baseline report 2026-10-04 versus candidate report 2026-10-05; not contemporaneous randomized comparison.",
+    "One run per task, selected 12-task development subset; CIs do not remove selection, version, or provider drift.",
+    "Preserved bool verdicts merge harness errors with unresolved and omit missing artifacts; full original grader logs unavailable here.",
+    "Empty-patch missing verdicts are reported explicitly; resolved count over attempted cohort is conservative, not an invented official verdict.",
+    "Cost ratio is ratio of total costs over identical attempted tasks, including failures; not mean of task cost ratios."
+  ],
+  "method": "archived cost rows and saved official verdicts joined by attempted task ID; no model or grader execution",
+  "paired_bakeoff": {
+    "fusion-cont": {
+      "attempted": 12,
+      "mean_elapsed_seconds": "820.7",
+      "missing_verdicts": [],
+      "resolved": 9,
+      "rounded_nominal_cost_total": "0.3218"
+    },
+    "solo-main": {
+      "attempted": 12,
+      "mean_elapsed_seconds": "314.2",
+      "missing_verdicts": [],
+      "resolved": 9,
+      "rounded_nominal_cost_total": "0.5317"
+    }
+  },
+  "paired_outcomes": {
+    "baseline_only": 1,
+    "both_fail": 2,
+    "both_pass": 8,
+    "candidate_only": 1
+  },
+  "pairs": [
+    {
+      "baseline_cost": 0.135,
+      "baseline_resolved": false,
+      "baseline_seconds": "714.7",
+      "candidate_cost": 0.0853,
+      "candidate_resolved": false,
+      "candidate_seconds": "1769.7",
+      "instance_id": "astropy__astropy-13398"
+    },
+    {
+      "baseline_cost": 0.0764,
+      "baseline_resolved": false,
+      "baseline_seconds": "470.6",
+      "candidate_cost": 0.0273,
+      "candidate_resolved": false,
+      "candidate_seconds": "1210",
+      "instance_id": "astropy__astropy-14182"
+    },
+    {
+      "baseline_cost": 0.0642,
+      "baseline_resolved": true,
+      "baseline_seconds": "513.8",
+      "candidate_cost": 0.0431,
+      "candidate_resolved": true,
+      "candidate_seconds": "740.8",
+      "instance_id": "django__django-12125"
+    },
+    {
+      "baseline_cost": 0.0206,
+      "baseline_resolved": false,
+      "baseline_seconds": "244",
+      "candidate_cost": 0.0127,
+      "candidate_resolved": true,
+      "candidate_seconds": "177.2",
+      "instance_id": "django__django-16877"
+    },
+    {
+      "baseline_cost": 0.0551,
+      "baseline_resolved": true,
+      "baseline_seconds": "209",
+      "candidate_cost": 0.014,
+      "candidate_resolved": true,
+      "candidate_seconds": "853.9",
+      "instance_id": "mwaskom__seaborn-3407"
+    },
+    {
+      "baseline_cost": 0.0105,
+      "baseline_resolved": true,
+      "baseline_seconds": "193.3",
+      "candidate_cost": 0.0093,
+      "candidate_resolved": true,
+      "candidate_seconds": "711.1",
+      "instance_id": "pallets__flask-5014"
+    },
+    {
+      "baseline_cost": 0.0481,
+      "baseline_resolved": true,
+      "baseline_seconds": "633.5",
+      "candidate_cost": 0.0349,
+      "candidate_resolved": true,
+      "candidate_seconds": "597.9",
+      "instance_id": "pydata__xarray-4248"
+    },
+    {
+      "baseline_cost": 0.0422,
+      "baseline_resolved": true,
+      "baseline_seconds": "343.9",
+      "candidate_cost": 0.0196,
+      "candidate_resolved": true,
+      "candidate_seconds": "630.1",
+      "instance_id": "pytest-dev__pytest-7571"
+    },
+    {
+      "baseline_cost": 0.0084,
+      "baseline_resolved": true,
+      "baseline_seconds": "41.5",
+      "candidate_cost": 0.015,
+      "candidate_resolved": true,
+      "candidate_seconds": "938.4",
+      "instance_id": "scikit-learn__scikit-learn-13779"
+    },
+    {
+      "baseline_cost": 0.0304,
+      "baseline_resolved": true,
+      "baseline_seconds": "136.1",
+      "candidate_cost": 0.0238,
+      "candidate_resolved": true,
+      "candidate_seconds": "671.2",
+      "instance_id": "scikit-learn__scikit-learn-25931"
+    },
+    {
+      "baseline_cost": 0.0325,
+      "baseline_resolved": true,
+      "baseline_seconds": "225",
+      "candidate_cost": 0.0192,
+      "candidate_resolved": false,
+      "candidate_seconds": "1159.3",
+      "instance_id": "sphinx-doc__sphinx-8273"
+    },
+    {
+      "baseline_cost": 0.0083,
+      "baseline_resolved": true,
+      "baseline_seconds": "45.4",
+      "candidate_cost": 0.0176,
+      "candidate_resolved": true,
+      "candidate_seconds": "388.4",
+      "instance_id": "sympy__sympy-22914"
+    }
+  ],
+  "source_commit": "e65de7e5b53943ad43c0d0499bc041cdcf0c0316"
+}

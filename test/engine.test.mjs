@@ -167,3 +167,13 @@ test("live adapters exchange a full delegation and report over loopback using bo
   assert.equal(plannerReceipt.tool_use_id, "main-call");
   assert.ok(!plannerReceipt.content.includes("draft"));
 });
+
+test("loose and strict reporting controls are independent of executor context", async () => {
+  for (const sidekickContext of ["segmented", "continuous"]) {
+    const provider = { mode: "mock", respond: mockRespond, sidekickContext, reportContract: "loose" };
+    const result = await runFusion({ history, provider });
+    assert.equal(result.reports[0].status, "done");
+    assert.deepEqual(result.workspace.changedFiles, []);
+    assert.ok(!result.events.some((e) => e.outcome === "retry"));
+  }
+});

@@ -8,13 +8,17 @@ const providerSchema = z.object({
   apiKeyEnv: z.string().min(1),
 }).strict();
 
+const settings = {
+  sidekickContext: z.enum(["segmented", "continuous"]).default("continuous"),
+  reportContract: z.enum(["loose", "strict"]).default("strict"),
+};
 const configSchema = z.discriminatedUnion("mode", [
-  z.object({ mode: z.literal("mock"), sidekickContext: z.enum(["segmented", "continuous"]).default("continuous") }).strict(),
+  z.object({ mode: z.literal("mock"), ...settings }).strict(),
   z.object({
     mode: z.literal("live"),
     main: providerSchema,
     sidekick: providerSchema,
-    sidekickContext: z.enum(["segmented", "continuous"]).default("continuous"),
+    ...settings,
   }).strict(),
 ]);
 
@@ -32,7 +36,7 @@ export function loadProviders(path = process.env.FUSION_CONFIG) {
     return { ...provider, model, key };
   };
   const providers = { main: resolve("main"), sidekick: resolve("sidekick") };
-  return { mode: "live", sidekickContext: config.sidekickContext, respond: (request) => requestProvider(providers[request.role], request) };
+  return { mode: "live", sidekickContext: config.sidekickContext, reportContract: config.reportContract, respond: (request) => requestProvider(providers[request.role], request) };
 }
 
 function fixtureCall(name, args, id) {

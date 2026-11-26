@@ -24,7 +24,7 @@ export async function runFusion({ history, note = "draft\n", provider, maxTokens
   const state = initialState("open-v1");
   state.mainView = history.filter((m) => m.role !== "system").map((m) => ({ ...m }));
   const system = history.filter((m) => m.role === "system").map((m) => m.content).join("\n");
-  const options = { reportContract: "strict", sidekickContext: provider.sidekickContext };
+  const options = { reportContract: provider.reportContract ?? "strict", sidekickContext: provider.sidekickContext };
   const events = [];
   const usage = { input: 0, output: 0 };
   let usageKnown = true;
